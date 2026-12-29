@@ -3,7 +3,7 @@
 Aplicación fullstack de gestión de tareas orientada a estudiantes y equipos pequeños, construida con **React**, **TypeScript**, **Tailwind CSS** y **Node.js / Express** siguiendo una arquitectura por capas (`routes` → `controllers` → `services`).
 
 ## Gestión del proyecto (Kanban)
-- **Tablero Trello:** 
+- **Tablero Trello: https://trello.com/b/0kkOoBax/taskflow-pro** 
 
 ## Estado del proyecto (Fase 5)
 
