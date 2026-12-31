@@ -1,3 +1,7 @@
+import { CalendarPage } from './pages/CalendarPage';
+import { useAuth } from './context/AuthContext';
+import { LofiPlayer } from './components/LofiPlayer';
+import { RankingPage } from './pages/RankingPage';
 import { useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { Dashboard } from './pages/Dashboard';
@@ -17,7 +21,7 @@ function getInitialTheme(): Theme {
 
 export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
+  const { user, users, selectUser } = useAuth();
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
@@ -45,6 +49,12 @@ export function App() {
                 TaskFlow Pro
               </span>
               <nav className="flex items-center gap-1">
+                <NavLink to="/calendario" className={navClass}>
+                 Calendario
+                </NavLink>
+                <NavLink to="/ranking" className={navClass}>
+                 Ranking
+                </NavLink>
                 <NavLink to="/" end className={navClass}>
                   Dashboard
                 </NavLink>
@@ -56,25 +66,44 @@ export function App() {
                 </NavLink>
               </nav>
             </div>
+            <div className="flex items-center gap-2">
+  <select
+    value={user.id}
+    onChange={(e) => selectUser(e.target.value)}
+    aria-label="Perfil activo"
+    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+  >
+    {users.map((u) => (
+      <option key={u.id} value={u.id}>
+        {u.name}
+      </option>
+    ))}
+  </select>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-              {theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
-            </button>
+  <button
+    type="button"
+    onClick={toggleTheme}
+    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+  >
+    {theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+  </button>
+</div>
+
           </div>
         </header>
 
         <main className="mx-auto max-w-5xl px-4 py-8">
           <Routes>
+            <Route path="/calendario" element={<CalendarPage />} />
+            <Route path="/ranking" element={<RankingPage />} />
             <Route path="/" element={<Dashboard />} />
             <Route path="/tareas" element={<TasksPage />} />
             <Route path="/nueva-tarea" element={<NewTaskPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
+
+        <LofiPlayer />
       </div>
     </BrowserRouter>
   );
