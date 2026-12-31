@@ -74,7 +74,13 @@ export function CalendarPage() {
   };
 
   const toggleDone = (id: string) =>
-    setReminders((prev) => prev.map((r) => (r.id === id ? { ...r, done: !r.done } : r)));
+  setReminders((prev) =>
+    prev.map((r) => {
+      if (r.id !== id) return r;
+      const nextDone = !r.done;
+      return { ...r, done: nextDone, notified: nextDone ? r.notified : false };
+    })
+  );
 
   const removeReminder = (id: string) =>
     setReminders((prev) => prev.filter((r) => r.id !== id));

@@ -4,4 +4,5 @@ export interface Reminder {
   time?: string; // HH:MM
   title: string;
   done: boolean;
+  notified?: boolean;
 }

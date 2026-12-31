@@ -1,3 +1,4 @@
+import { ReminderWatcher } from './components/ReminderWatcher';
 import { CalendarPage } from './pages/CalendarPage';
 import { useAuth } from './context/AuthContext';
 import { LofiPlayer } from './components/LofiPlayer';
@@ -104,6 +105,7 @@ export function App() {
         </main>
 
         <LofiPlayer />
+        <ReminderWatcher />
       </div>
     </BrowserRouter>
   );
